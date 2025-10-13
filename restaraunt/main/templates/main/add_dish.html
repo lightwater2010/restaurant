@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление блюда - Папа Сэм</title>
+    <link rel="stylesheet" href="{% static 'main/css/add_dish.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'home' %}" class="logo-link">
+                <div class="logo">
+                    <div class="logo-icon">🍕</div>
+                    <div class="logo-text">
+                        <h1>Папа Сэм</h1>
+                        <p>Пицца и не только</p>
+                    </div>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'add_dish' %}" class="nav-link active">Добавить блюдо</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="{% static 'main/images/avatar.png' %}" alt="Аватар" class="avatar-img">
+                </div>
+                <h3 class="username">{{ user.username }}</h3>
+            </div>
+        </div>
+    </header>
+
+    <div class="form-container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Добавить новое блюдо</h1>
+                <p>Заполните информацию о блюде</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="dish-form">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                <div class="error-message">
+                    <p>Пожалуйста, исправьте ошибки в форме</p>
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}">Название блюда</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                    <span class="field-error">{{ form.title.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.description.id_for_label }}">Описание</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                    <span class="field-error">{{ form.description.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.price.id_for_label }}">Цена</label>
+                    {{ form.price }}
+                    {% if form.price.errors %}
+                    <span class="field-error">{{ form.price.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group file-group">
+                    <label for="{{ form.image.id_for_label }}">Изображение блюда</label>
+                    <div class="file-input-wrapper">
+                        {{ form.image }}
+                        <div class="file-placeholder">Выберите файл</div>
+                    </div>
+                    {% if form.image.errors %}
+                    <span class="field-error">{{ form.image.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="submit-btn">Добавить блюдо</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
