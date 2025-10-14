@@ -23,14 +23,17 @@
                 <a href="{% url 'add_dish' %}" class="nav-link">Добавить блюдо</a>
                 <a href="{% url 'cart' %}" class="nav-link active">Корзина</a>
                 <span style="color: #d60404; text-decoration: underline; font-weight: bold; position: relative; right: 20px">{{ cart_summ }} руб.</span>
+                <a href="{% url 'logout' %}" class="links"> Выйти </a>
             </nav>
 
-            <div class="user-profile">
-                <div class="user-avatar">
-                    <img src="{% static 'main/images/avatar.png' %}" alt="Аватар" class="avatar-img">
+            <a href="{% url 'profile' %}" style="text-decoration: none">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="{% static 'main/images/avatar.png' %}" alt="Аватар" class="avatar-img">
+                    </div>
+                    <h3 class="username">{{ user.username }}</h3>
                 </div>
-                <h3 class="username">{{ user.username }}</h3>
-            </div>
+            </a>
         </div>
     </header>
 

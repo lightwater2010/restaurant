@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'main/css/profile.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'home' %}" id="home-url">
+                <div class="logo">
+                    <div class="logo-icon">🍕</div>
+                    <div class="logo-text">
+                        <h1>Папа Сэм</h1>
+                        <p>Пицца и не только</p>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'add_dish' %}" class="links">Добавить блюдо</a>
+                <a href="{% url 'cart' %}" class="links">Корзина <span style="color: #d60404; text-decoration: underline">{{ cart_summ }} руб.</span></a>
+                <a href="{% url 'logout' %}" class="links"> Выйти </a>
+            </nav>
+
+            <a href="{% url 'profile' %}" style="text-decoration: none">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="{% static 'main/images/avatar.png' %}" alt="Аватар" class="avatar-img">
+                    </div>
+                    <h3 class="username">{{ user.username }}</h3>
+                </div>
+            </a>
+        </div>
+    </header><br>
+
+    <h1>{{ user.username }}</h1>
+    <h1>{{ user.email }}</h1>
+</body>
+</html>

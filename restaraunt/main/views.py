@@ -1,7 +1,7 @@
 from crypt import methods
 from urllib.response import addinfo
 
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from .forms import *
@@ -105,4 +105,23 @@ def cart_view(request):
 
     return render(request, "main/cart.html", {"dishes": return_dishes, "cart_summ": cart_summ})
 
+@login_required
+def profile_view(request):
+    user = request.user
+
+    dishes = Dish.objects.all()
+    return_dishes = []
+
+    for dish in dishes:
+        if user in dish.customers.all():
+            return_dishes.append(dish)
+
+    cart_summ = sum([dish.price for dish in return_dishes])
+
+    return render(request, "main/profile.html", {"user": user, "cart_summ": cart_summ})
+
+
+def logout_handler(request):
+    logout(request)
+    return redirect("login")
 
