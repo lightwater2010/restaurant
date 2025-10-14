@@ -20,8 +20,10 @@
                 </div>
             </a>
 
-            <a href="{% url 'add_dish' %}" id="add_dish_link">Добавить блюдо</a>
-            <a href="{% url 'cart' %}">Корзина</a>
+            <nav class="nav-links">
+                <a href="{% url 'add_dish' %}" class="links">Добавить блюдо</a>
+                <a href="{% url 'cart' %}" class="links">Корзина <span style="color: #d60404; text-decoration: underline">{{ cart_summ }} руб.</span></a>
+            </nav>
 
             <div class="user-profile">
                 <div class="user-avatar">
@@ -54,7 +56,12 @@
                         <form method="post">
                             {% csrf_token %}
                             <input type="hidden" value="{{ dish.id }}" name="dish_id">
-                            <button type="submit" class="add-to-cart-btn">В корзину</button>
+                            {% if dish in added_dishes %}
+                                <button type="submit" class="add-to-cart-btn" value="delete" name="action">Убрать из корзины</button>
+                            {% else %}
+                                <button type="submit" class="add-to-cart-btn" value="add" name="action">Добавить в корзину</button>
+                            {% endif %}
+
                         </form>
                     </div>
                 </div>

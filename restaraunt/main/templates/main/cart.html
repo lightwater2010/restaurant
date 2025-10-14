@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="{% static 'main/css/cart.css' %}" type="text/css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'home' %}" id="home-url">
+                <div class="logo">
+                    <div class="logo-icon">🍕</div>
+                    <div class="logo-text">
+                        <h1>Папа Сэм</h1>
+                        <p>Пицца и не только</p>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'add_dish' %}" class="nav-link">Добавить блюдо</a>
+                <a href="{% url 'cart' %}" class="nav-link active">Корзина</a>
+                <span style="color: #d60404; text-decoration: underline; font-weight: bold; position: relative; right: 20px">{{ cart_summ }} руб.</span>
+            </nav>
+
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="{% static 'main/images/avatar.png' %}" alt="Аватар" class="avatar-img">
+                </div>
+                <h3 class="username">{{ user.username }}</h3>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="dishes-grid">
+            {% for dish in dishes %}
+            <div class="dish-card">
+                <div class="dish-image">
+                    {% if dish.image %}
+                        <img src="{{ dish.image.url }}" alt="{{ dish.title }}">
+                    {% else %}
+                    <div class="no-image">
+                        <span>🍕</span>
+                        <p>Нет изображения</p>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="dish-info">
+                    <h3 class="dish-title">{{ dish.title }}</h3>
+                    <p class="dish-description">{{ dish.description }}</p>
+                    <div class="dish-footer">
+                        <span class="dish-price">{{ dish.price }} ₽</span>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" value="{{ dish.id }}" name="dish_id">
+                            <button type="submit" class="delete-btn">Убрать из корзины</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="empty-state">
+                <h2>Корзина пока пуста</h2>
+                <p>Поскорее добавьте что-то вкусненькое!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,3 +1,6 @@
+from crypt import methods
+from urllib.response import addinfo
+
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
@@ -10,6 +13,7 @@ from .models import Dish
 def registration(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
+
         if form.is_valid():
             user = form.save()
             login(request, user)
@@ -27,15 +31,24 @@ def home(request):
     user = request.user
 
     dishes = Dish.objects.all()
+    added_dishes = Dish.objects.filter(customers=user)
+
+    cart_summ = sum([dish.price for dish in added_dishes])
 
     if request.method == "POST":
         id = request.POST.get("dish_id")
-        dish = Dish.objects.get(pk=id)
-        dish.customers.add(user)
-        dish.save()
-        return render(request, "main/home.html", {"user": user, "dishes": dishes})
+        action = request.POST.get("action")
 
-    return render(request, "main/home.html", {"user": user, "dishes": dishes})
+        dish = Dish.objects.get(pk=id)
+
+        if action == "add":
+            dish.customers.add(user)
+        elif action == "delete":
+            dish.customers.remove(user)
+
+        return redirect('home')
+
+    return render(request, "main/home.html", {"user": user, "dishes": dishes, "added_dishes": added_dishes, "cart_summ": cart_summ})
 
 
 def login_view(request):
@@ -69,5 +82,27 @@ def add_dish_view(request):
     return render(request, "main/add_dish.html", {"form": form, "user": user})
 
 
+
+@login_required
+def cart_view(request):
+    user = request.user
+
+    dishes = Dish.objects.all()
+    return_dishes = []
+
+    for dish in dishes:
+        if user in dish.customers.all():
+            return_dishes.append(dish)
+
+    cart_summ = sum([dish.price for dish in return_dishes])
+
+    if request.method == "POST":
+        id = request.POST.get("dish_id")
+        dish = Dish.objects.get(pk=id)
+        dish.customers.remove(user)
+
+        return redirect("cart")
+
+    return render(request, "main/cart.html", {"dishes": return_dishes, "cart_summ": cart_summ})
 
 

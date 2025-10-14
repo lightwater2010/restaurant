@@ -8,5 +8,5 @@ urlpatterns = [
     path('home/', home, name="home"),
     path('login/', login_view, name="login"),
     path('add_dish/', add_dish_view, name="add_dish"),
-
+    path('cart/', cart_view, name="cart")
 ]
